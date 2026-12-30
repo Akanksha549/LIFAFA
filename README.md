@@ -1,63 +1,38 @@
-# 🌱 LIFAFA – AI-Powered Crop Disease Detection
+# LIFAFA – AI-Powered Crop Disease Detection
 
-**An AI-based crop disease prediction system designed to help farmers identify plant diseases through leaf images.**
+Lifafa is an AI-based image classification project that predicts one of 17 crop-leaf classes across corn (maize), potato, and tomato using the PlantVillage dataset.
 
-## 📌 Project Overview
+> **Research/demo project:** The model was evaluated on a held-out PlantVillage test split. It has not been validated on real farm conditions, different cameras, or field images. Predictions are not a substitute for expert agricultural diagnosis.
 
-LIFAFA is an AI-powered crop disease detection project that uses Deep Learning and Convolutional Neural Networks (CNN) to identify crop diseases from leaf images.
+## Current model and evaluation
 
-The project currently supports 17 classes across Corn, Potato, and Tomato crops.
+- Model backbone: MobileNetV2 pretrained on ImageNet, with a custom classification head.
+- Input size: 224 × 224 RGB.
+- Preprocessing: TensorFlow/Keras MobileNetV2 `preprocess_input`.
+- Classes: 17.
+- Cleaned image records: 24,150.
+- Split: 16,905 training / 3,622 validation / 3,623 testing.
+- Test accuracy: **83.36%**.
+- Test loss: **0.5627**.
+- Weighted F1-score: **0.84**.
+- Macro F1-score: **0.81**.
 
-## ✨ Key Features
+The per-class results are available in `reports/classification_report.txt`.
 
-- AI-based crop disease prediction
-- Supports 17 crop disease classes
-- Image-based disease identification
-- Prediction confidence score
-- Farmer-friendly interface using Streamlit
-- Designed with future multilingual voice support in mind
-
-## 🌾 Supported Crops
-
-- Corn (Maize)
-- Potato
-- Tomato
-
-## 🧠 Model Performance
-
-| Metric | Result |
-|---|---:|
-| Test Accuracy | 83.36% |
-| Test Loss | 0.5627 |
-| Number of Classes | 17 |
-| Test Images | 3,623 |
-
-## 🛠️ Technologies Used
-
-- Python
-- TensorFlow
-- Keras
-- CNN
-- NumPy
-- Pandas
-- Scikit-learn
-- Streamlit
-- Pillow
-
-## 📁 Project Structure
+## Project structure
 
 ```text
 LIFAFA/
 ├── app/
 │   └── app.py
-├── data/
 ├── models/
-│   ├── best_model.keras
 │   ├── lifafa_model.keras
 │   ├── class_names.json
 │   └── training_history.json
 ├── notebooks/
+│   └── Lifafa_Training.ipynb
 ├── reports/
+│   └── classification_report.txt
 ├── src/
 │   ├── predict.py
 │   └── preprocessing.py
@@ -66,32 +41,42 @@ LIFAFA/
 └── requirements.txt
 ```
 
-## 🚀 Project Status
+The dataset itself is not included in this repository because of its size. Follow the notebook's dataset setup steps to obtain it.
 
-Currently implemented:
-- Dataset collection and preprocessing
-- CNN model training and fine-tuning
-- Model evaluation
-- Model and class-name saving
-- Prediction pipeline
+## Run the Streamlit app
+
+Use a Python version supported by the TensorFlow release selected for deployment.
+
+```bash
+pip install -r requirements.txt
+streamlit run app/app.py
+```
+
+## Important preprocessing consistency
+
+Training and inference must use the same image size and preprocessing. This project uses 224 × 224 images and MobileNetV2 `preprocess_input` in both paths.
+
+## Current status
+
+- PlantVillage dataset collection and cleaning
+- 17-class dataset preparation and stratified train/validation/test split
+- MobileNetV2 transfer-learning model training
+- Test-set evaluation and classification report
+- Saved model and class-name mapping
+- Python prediction pipeline
 - Initial Streamlit interface
 
-Future improvements:
-- Multilingual voice input and output
-- Regional language support
-- Improved disease classification
-- Farmer-friendly recommendations
-- Cloud deployment
+## Future improvements
 
-## 👩‍💻 Developer
+- Validate with real field images from different regions and devices
+- Improve weaker classes using more representative data
+- Add regional-language voice input/output
+- Add carefully sourced disease information and farmer guidance
+- Deploy after testing the cloud runtime and model-loading process
 
-**Akanksha Mishra**
+## Author
 
-B.Tech – Computer Science
+Akanksha Mishra
 
 - GitHub: https://github.com/Akanksha549/
 - LinkedIn: https://www.linkedin.com/in/akanksha-mishra-7894912bb/
-
----
-
-*LIFAFA – Making crop disease identification more accessible through AI.* 🌱

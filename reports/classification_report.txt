@@ -1,0 +1,42 @@
+LIFAFA – MODEL EVALUATION REPORT
+================================
+
+Dataset: PlantVillage (selected 17 classes: corn/maize, potato, tomato)
+Cleaned image records: 24,150
+Training: 16,905
+Validation: 3,622
+Testing: 3,623
+
+Model: MobileNetV2 (ImageNet weights, frozen feature extractor) + GlobalAveragePooling2D + Dropout(0.3) + Dense(17, softmax)
+Input size: 224 x 224 RGB
+Preprocessing: tensorflow.keras.applications.mobilenet_v2.preprocess_input
+Training epochs configured: 5
+Batch size: 32
+
+Test loss: 0.5627366900444031
+Test accuracy: 83.36%
+Macro average F1-score: 0.81
+Weighted average F1-score: 0.84
+
+PER-CLASS REPORT
+                 precision  recall  f1-score  support
+Corn Cercospora       0.64    0.90      0.75       77
+Corn Common Rust      0.98    0.99      0.99      179
+Corn Northern Leaf Blight 0.93 0.73      0.82      147
+Corn Healthy          0.99    1.00      1.00      174
+Potato Early Blight   0.93    0.95      0.94      150
+Potato Late Blight    0.85    0.88      0.87      150
+Potato Healthy        0.80    0.87      0.83       23
+Tomato Bacterial Spot 0.84    0.85      0.84      319
+Tomato Early Blight   0.52    0.56      0.54      150
+Tomato Late Blight    0.91    0.66      0.77      285
+Tomato Leaf Mold      0.57    0.92      0.70      143
+Tomato Septoria       0.73    0.76      0.75      266
+Tomato Spider Mites   0.80    0.73      0.77      252
+Tomato Target Spot    0.64    0.61      0.63      210
+Tomato Yellow Leaf Curl Virus 0.99 0.92 0.95     804
+Tomato Mosaic Virus   0.68    0.73      0.71       56
+Tomato Healthy        0.82    0.97      0.89      238
+
+LIMITATION
+These are results on the held-out PlantVillage test split only. They do not establish field accuracy or reliable diagnosis in real farming conditions. Further external validation is required.
