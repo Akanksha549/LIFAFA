@@ -80,3 +80,4 @@ Akanksha Mishra
 
 - GitHub: https://github.com/Akanksha549/
 - LinkedIn: https://www.linkedin.com/in/akanksha-mishra-7894912bb/
+- Live App Link:  https://lifafa-ai.streamlit.app/
